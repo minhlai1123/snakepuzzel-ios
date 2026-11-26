@@ -1,0 +1,19 @@
+stages:
+  - build
+
+build-ipa:
+  stage: build
+  tags:
+    - saas-macos-medium-m1
+  script:
+    - xcodebuild build -project SnakePuzzle3D.xcodeproj -scheme SnakePuzzle3D -configuration Release -sdk iphoneos -destination "generic/platform=iOS" -derivedDataPath build/DerivedData IPHONEOS_DEPLOYMENT_TARGET=16.0 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" AD_HOC_CODE_SIGNING_ALLOWED=YES
+    - mkdir -p build/Payload
+    - cp -R build/DerivedData/Build/Products/Release-iphoneos/SnakePuzzle3D.app build/Payload/
+    - cd build && zip -r -q SnakePuzzle3D.ipa Payload && cd ..
+  artifacts:
+    name: "SnakePuzzle3D-iOS-IPA"
+    paths:
+      - build/SnakePuzzle3D.ipa
+    expire_in: 14 days
+  rules:
+    - if: $CI_COMMIT_BRANCH

@@ -1,0 +1,94 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main, master, develop, ios ]
+  pull_request:
+    branches: [ main, master, develop, ios ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    name: Build & Package SnakePuzzle3D IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Build App for iOS Device (Unsigned)
+        run: |
+          xcodebuild build \
+            -project SnakePuzzle3D.xcodeproj \
+            -scheme SnakePuzzle3D \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/DerivedData \
+            IPHONEOS_DEPLOYMENT_TARGET=16.0 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES > build.log 2>&1 || {
+              echo "=== XCODEBUILD FAILED ==="
+              tail -n 60 build.log
+              ERRORS=$(grep -i "error:" build.log | tr '\n' ' ' | cut -c 1-500)
+              echo "::error::Xcodebuild failure: $ERRORS"
+              exit 1
+            }
+
+      - name: Upload Build Log on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: build.log
+
+      - name: Package SnakePuzzle3D.ipa
+        run: |
+          mkdir -p build/Payload
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/SnakePuzzle3D.app build/Payload/
+          cd build
+          zip -r -q SnakePuzzle3D.ipa Payload
+          cd ..
+          ls -lh build/SnakePuzzle3D.ipa
+
+      - name: Upload IPA as Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SnakePuzzle3D-iOS-IPA
+          path: build/SnakePuzzle3D.ipa
+          retention-days: 14
+
+      - name: Create or Update GitHub Release
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: "Snake Puzzle 3D iOS v1.0.0 (IPA)"
+          draft: false
+          prerelease: false
+          make_latest: true
+          files: build/SnakePuzzle3D.ipa
+          body: |
+            ## 🐍 Snake Puzzle 3D - Bản Cài Đặt iOS (IPA)
+            
+            - **20 Màn chơi độc nhất** theo 5 thế giới hoạt hình Pastel.
+            - **Âm thanh Marimba BGM & SFX chất lượng cao** chạy thuật toán độc lập 0 dependency.
+            - **Đồ họa 3D RealityKit siêu mượt**, camera casual 2.5D, góc nhìn ~77°.
+            - **Bộ đếm thời gian thông minh & Thử thách tính bước đi (Par Moves)**.
+            - **Zero Ads • Zero Tracking • 100% Offline**.
+            
+            ### 📥 Hướng dẫn cài đặt vào iPhone qua máy tính Windows:
+            1. Tải file **`SnakePuzzle3D.ipa`** đính kèm ở mục Assets bên dưới về máy tính Windows.
+            2. Cắm iPhone vào máy tính bằng cáp USB, mở khóa màn hình và chọn **"Tin cậy máy tính này"**.
+            3. Mở phần mềm **Sideloadly** trên máy tính (`E:\Sideloadly\sideloadly.exe`).
+            4. Kéo thả file `SnakePuzzle3D.ipa` vào giao diện Sideloadly.
+            5. Apple ID của bạn (`howardbach1984@gmail.com`) đã được lưu sẵn trong Sideloadly, chỉ cần bấm **START** để nạp game vào iPhone.
+            6. Trên iPhone: Vào **Cài đặt > Cài đặt chung > Quản lý VPN & Thiết bị**, chọn Apple ID của bạn và chọn **Tin cậy**.
+            7. *(Nếu dùng iOS 16+)*: Bật thêm **Chế độ nhà phát triển (Developer Mode)** trong *Cài đặt > Quyền riêng tư & Bảo mật* rồi khởi động lại máy là có thể chơi được ngay!
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
