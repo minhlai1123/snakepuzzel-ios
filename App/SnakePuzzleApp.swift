@@ -525,7 +525,7 @@ public struct RealityViewContainer: UIViewRepresentable {
 public struct SnakePuzzleApp: App {
     public init() {}
 
-    public var body: some Scene {
+    public var body: some SwiftUI.Scene {
         WindowGroup {
             GameBoardView()
         }

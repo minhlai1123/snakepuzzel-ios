@@ -400,6 +400,7 @@ public final class RealityKitRenderer: ObservableObject {
 
             entity.move(
                 to: Transform(scale: [1, 1, 1], rotation: entity.orientation, translation: [wx, radius, wz]),
+                relativeTo: entity.parent,
                 duration: duration,
                 timingFunction: .easeInOut
             )
@@ -411,6 +412,7 @@ public final class RealityKitRenderer: ObservableObject {
             let wz = (Float(newHead.y) - gridOffsetZ) * tileSize
             selectionReticleEntity?.move(
                 to: Transform(scale: [1, 1, 1], rotation: simd_quatf(angle: 0, axis: [0, 1, 0]), translation: [wx, 0, wz]),
+                relativeTo: selectionReticleEntity?.parent,
                 duration: duration,
                 timingFunction: .easeInOut
             )
@@ -432,6 +434,7 @@ public final class RealityKitRenderer: ObservableObject {
 
         headEntity.move(
             to: Transform(scale: [1.05, 0.95, 1.05], rotation: headEntity.orientation, translation: bumpedPos),
+            relativeTo: headEntity.parent,
             duration: 0.08,
             timingFunction: .easeOut
         )
@@ -439,6 +442,7 @@ public final class RealityKitRenderer: ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
             headEntity.move(
                 to: Transform(scale: [1, 1, 1], rotation: headEntity.orientation, translation: originalPos),
+                relativeTo: headEntity.parent,
                 duration: 0.10,
                 timingFunction: .easeIn
             )
@@ -468,6 +472,7 @@ public final class RealityKitRenderer: ObservableObject {
             let targetPos = SIMD3<Float>(segEntity.position.x, -0.60, segEntity.position.z + (tileSize * 1.5))
             segEntity.move(
                 to: Transform(scale: [0.001, 0.001, 0.001], rotation: segEntity.orientation, translation: targetPos),
+                relativeTo: segEntity.parent,
                 duration: duration,
                 timingFunction: .easeIn
             )
