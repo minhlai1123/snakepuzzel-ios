@@ -55,8 +55,16 @@ public final class LevelLoader {
             return data
         }
 
+        // 3. Bundle for class LevelLoader (handles framework or unit test bundles)
+        let loaderBundle = Bundle(for: LevelLoader.self)
+        if let url = loaderBundle.url(forResource: name, withExtension: ext, subdirectory: "Levels") ??
+                     loaderBundle.url(forResource: name, withExtension: ext),
+           let data = try? Data(contentsOf: url) {
+            return data
+        }
+
         #if SWIFT_PACKAGE
-        // 3. SPM Bundle.module
+        // 4. SPM Bundle.module
         if let url = Bundle.module.url(forResource: name, withExtension: ext, subdirectory: "Levels"),
            let data = try? Data(contentsOf: url) {
             return data

@@ -27,7 +27,7 @@ public final class RealityKitRenderer: ObservableObject {
     private var currentLevel: LevelDefinition?
     public private(set) var selectedSnakeId: String?
     private var gridOffsetX: Float = 1.5
-    private var gridOffsetZ = 2.5
+    private var gridOffsetZ: Float = 2.5
 
     // Lighting Entities
     private var mainSunLight: DirectionalLight?

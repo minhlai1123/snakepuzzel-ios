@@ -1,0 +1,557 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA00000001 /* SnakePuzzleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000001 /* SnakePuzzleApp.swift */; };
+		AA00000002 /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000002 /* SoundManager.swift */; };
+		AA00000003 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000003 /* ConfettiView.swift */; };
+		AA00000004 /* LevelSelectModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000004 /* LevelSelectModal.swift */; };
+		AA00000005 /* TimeUpModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000005 /* TimeUpModal.swift */; };
+		AA00000006 /* VictoryModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000006 /* VictoryModal.swift */; };
+		AA00000007 /* BoardEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000007 /* BoardEntities.swift */; };
+		AA00000008 /* BoardState.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000008 /* BoardState.swift */; };
+		AA00000009 /* CampaignProgressManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000009 /* CampaignProgressManager.swift */; };
+		AA0000000A /* GridDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000A /* GridDirection.swift */; };
+		AA0000000B /* GridPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000B /* GridPosition.swift */; };
+		AA0000000C /* LevelDefinition.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000C /* LevelDefinition.swift */; };
+		AA0000000D /* LevelLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000D /* LevelLoader.swift */; };
+		AA0000000E /* Snake.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000E /* Snake.swift */; };
+		AA0000000F /* MovementStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000F /* MovementStrategy.swift */; };
+		AA00000010 /* LevelSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000010 /* LevelSolver.swift */; };
+		AA00000011 /* LevelValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000011 /* LevelValidator.swift */; };
+		AA00000012 /* RealityKitRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000012 /* RealityKitRenderer.swift */; };
+		AA00000100 /* levels_manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000100 /* levels_manifest.json */; };
+		AA00000101 /* level_001.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000101 /* level_001.json */; };
+		AA00000102 /* level_002.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000102 /* level_002.json */; };
+		AA00000103 /* level_003.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000103 /* level_003.json */; };
+		AA00000104 /* level_004.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000104 /* level_004.json */; };
+		AA00000105 /* level_005.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000105 /* level_005.json */; };
+		AA00000106 /* level_006.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000106 /* level_006.json */; };
+		AA00000107 /* level_007.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000107 /* level_007.json */; };
+		AA00000108 /* level_008.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000108 /* level_008.json */; };
+		AA00000109 /* level_009.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000109 /* level_009.json */; };
+		AA0000010A /* level_010.json in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010A /* level_010.json */; };
+		AA0000010B /* level_011.json in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010B /* level_011.json */; };
+		AA0000010C /* level_012.json in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010C /* level_012.json */; };
+		AA0000010D /* level_013.json in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010D /* level_013.json */; };
+		AA0000010E /* level_014.json in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010E /* level_014.json */; };
+		AA0000010F /* level_015.json in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010F /* level_015.json */; };
+		AA00000110 /* level_016.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000110 /* level_016.json */; };
+		AA00000111 /* level_017.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000111 /* level_017.json */; };
+		AA00000112 /* level_018.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000112 /* level_018.json */; };
+		AA00000113 /* level_019.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000113 /* level_019.json */; };
+		AA00000114 /* level_020.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000114 /* level_020.json */; };
+		AA00000200 /* SnakeDomainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000200 /* SnakeDomainTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		KK000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DD000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FF000001;
+			remoteInfo = SnakePuzzle3D;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		BB00000001 /* SnakePuzzleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/SnakePuzzleApp.swift"; sourceTree = "<group>"; };
+		BB00000002 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/Audio/SoundManager.swift"; sourceTree = "<group>"; };
+		BB00000003 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/Views/ConfettiView.swift"; sourceTree = "<group>"; };
+		BB00000004 /* LevelSelectModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/Views/LevelSelectModal.swift"; sourceTree = "<group>"; };
+		BB00000005 /* TimeUpModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/Views/TimeUpModal.swift"; sourceTree = "<group>"; };
+		BB00000006 /* VictoryModal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/Views/VictoryModal.swift"; sourceTree = "<group>"; };
+		BB00000007 /* BoardEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gameplay/Domain/BoardEntities.swift"; sourceTree = "<group>"; };
+		BB00000008 /* BoardState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gameplay/Domain/BoardState.swift"; sourceTree = "<group>"; };
+		BB00000009 /* CampaignProgressManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gameplay/Domain/CampaignProgressManager.swift"; sourceTree = "<group>"; };
+		BB0000000A /* GridDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gameplay/Domain/GridDirection.swift"; sourceTree = "<group>"; };
+		BB0000000B /* GridPosition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gameplay/Domain/GridPosition.swift"; sourceTree = "<group>"; };
+		BB0000000C /* LevelDefinition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gameplay/Domain/LevelDefinition.swift"; sourceTree = "<group>"; };
+		BB0000000D /* LevelLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gameplay/Domain/LevelLoader.swift"; sourceTree = "<group>"; };
+		BB0000000E /* Snake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gameplay/Domain/Snake.swift"; sourceTree = "<group>"; };
+		BB0000000F /* MovementStrategy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gameplay/Movement/MovementStrategy.swift"; sourceTree = "<group>"; };
+		BB00000010 /* LevelSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gameplay/Validation/LevelSolver.swift"; sourceTree = "<group>"; };
+		BB00000011 /* LevelValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Gameplay/Validation/LevelValidator.swift"; sourceTree = "<group>"; };
+		BB00000012 /* RealityKitRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Rendering/RealityKitRenderer.swift"; sourceTree = "<group>"; };
+		BB00000100 /* levels_manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/levels_manifest.json"; sourceTree = "<group>"; };
+		BB00000101 /* level_001.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_001.json"; sourceTree = "<group>"; };
+		BB00000102 /* level_002.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_002.json"; sourceTree = "<group>"; };
+		BB00000103 /* level_003.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_003.json"; sourceTree = "<group>"; };
+		BB00000104 /* level_004.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_004.json"; sourceTree = "<group>"; };
+		BB00000105 /* level_005.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_005.json"; sourceTree = "<group>"; };
+		BB00000106 /* level_006.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_006.json"; sourceTree = "<group>"; };
+		BB00000107 /* level_007.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_007.json"; sourceTree = "<group>"; };
+		BB00000108 /* level_008.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_008.json"; sourceTree = "<group>"; };
+		BB00000109 /* level_009.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_009.json"; sourceTree = "<group>"; };
+		BB0000010A /* level_010.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_010.json"; sourceTree = "<group>"; };
+		BB0000010B /* level_011.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_011.json"; sourceTree = "<group>"; };
+		BB0000010C /* level_012.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_012.json"; sourceTree = "<group>"; };
+		BB0000010D /* level_013.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_013.json"; sourceTree = "<group>"; };
+		BB0000010E /* level_014.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_014.json"; sourceTree = "<group>"; };
+		BB0000010F /* level_015.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_015.json"; sourceTree = "<group>"; };
+		BB00000110 /* level_016.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_016.json"; sourceTree = "<group>"; };
+		BB00000111 /* level_017.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_017.json"; sourceTree = "<group>"; };
+		BB00000112 /* level_018.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_018.json"; sourceTree = "<group>"; };
+		BB00000113 /* level_019.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_019.json"; sourceTree = "<group>"; };
+		BB00000114 /* level_020.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Resources/Levels/level_020.json"; sourceTree = "<group>"; };
+		BB00000200 /* SnakeDomainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tests/SnakeDomainTests.swift"; sourceTree = "<group>"; };
+		BB00000000 /* SnakePuzzle3D.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SnakePuzzle3D.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB00000099 /* SnakePuzzle3DTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SnakePuzzle3DTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB00000300 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Resources/Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		HH000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		HH000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		EE000001 = {
+			isa = PBXGroup;
+			children = (
+				EE000002 /* App */,
+				EE000005 /* Gameplay */,
+				EE000009 /* Rendering */,
+				EE000010 /* Resources */,
+				EE000012 /* Tests */,
+				EE000013 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EE000002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BB00000001 /* SnakePuzzleApp.swift */,
+				EE000003 /* Audio */,
+				EE000004 /* Views */,
+			);
+			name = App;
+			sourceTree = "<group>";
+		};
+		EE000003 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				BB00000002 /* SoundManager.swift */,
+			);
+			name = Audio;
+			sourceTree = "<group>";
+		};
+		EE000004 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB00000003 /* ConfettiView.swift */,
+				BB00000004 /* LevelSelectModal.swift */,
+				BB00000005 /* TimeUpModal.swift */,
+				BB00000006 /* VictoryModal.swift */,
+			);
+			name = Views;
+			sourceTree = "<group>";
+		};
+		EE000005 /* Gameplay */ = {
+			isa = PBXGroup;
+			children = (
+				EE000006 /* Domain */,
+				EE000007 /* Movement */,
+				EE000008 /* Validation */,
+			);
+			name = Gameplay;
+			sourceTree = "<group>";
+		};
+		EE000006 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				BB00000007 /* BoardEntities.swift */,
+				BB00000008 /* BoardState.swift */,
+				BB00000009 /* CampaignProgressManager.swift */,
+				BB0000000A /* GridDirection.swift */,
+				BB0000000B /* GridPosition.swift */,
+				BB0000000C /* LevelDefinition.swift */,
+				BB0000000D /* LevelLoader.swift */,
+				BB0000000E /* Snake.swift */,
+			);
+			name = Domain;
+			sourceTree = "<group>";
+		};
+		EE000007 /* Movement */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000000F /* MovementStrategy.swift */,
+			);
+			name = Movement;
+			sourceTree = "<group>";
+		};
+		EE000008 /* Validation */ = {
+			isa = PBXGroup;
+			children = (
+				BB00000010 /* LevelSolver.swift */,
+				BB00000011 /* LevelValidator.swift */,
+			);
+			name = Validation;
+			sourceTree = "<group>";
+		};
+		EE000009 /* Rendering */ = {
+			isa = PBXGroup;
+			children = (
+				BB00000012 /* RealityKitRenderer.swift */,
+			);
+			name = Rendering;
+			sourceTree = "<group>";
+		};
+		EE000010 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BB00000300 /* Info.plist */,
+				EE000011 /* Levels */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		EE000011 /* Levels */ = {
+			isa = PBXGroup;
+			children = (
+				BB00000100 /* levels_manifest.json */,
+				BB00000101 /* level_001.json */,
+				BB00000102 /* level_002.json */,
+				BB00000103 /* level_003.json */,
+				BB00000104 /* level_004.json */,
+				BB00000105 /* level_005.json */,
+				BB00000106 /* level_006.json */,
+				BB00000107 /* level_007.json */,
+				BB00000108 /* level_008.json */,
+				BB00000109 /* level_009.json */,
+				BB0000010A /* level_010.json */,
+				BB0000010B /* level_011.json */,
+				BB0000010C /* level_012.json */,
+				BB0000010D /* level_013.json */,
+				BB0000010E /* level_014.json */,
+				BB0000010F /* level_015.json */,
+				BB00000110 /* level_016.json */,
+				BB00000111 /* level_017.json */,
+				BB00000112 /* level_018.json */,
+				BB00000113 /* level_019.json */,
+				BB00000114 /* level_020.json */,
+			);
+			name = Levels;
+			sourceTree = "<group>";
+		};
+		EE000012 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				BB00000200 /* SnakeDomainTests.swift */,
+			);
+			name = Tests;
+			sourceTree = "<group>";
+		};
+		EE000013 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB00000000 /* SnakePuzzle3D.app */,
+				BB00000099 /* SnakePuzzle3DTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FF000001 /* SnakePuzzle3D */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = GG000001 /* Build configuration list for PBXNativeTarget "SnakePuzzle3D" */;
+			buildPhases = (
+				HH000001 /* Sources */,
+				HH000002 /* Frameworks */,
+				HH000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SnakePuzzle3D;
+			productName = SnakePuzzle3D;
+			productReference = BB00000000 /* SnakePuzzle3D.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FF000002 /* SnakePuzzle3DTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = GG000002 /* Build configuration list for PBXNativeTarget "SnakePuzzle3DTests" */;
+			buildPhases = (
+				HH000004 /* Sources */,
+				HH000005 /* Frameworks */,
+				HH000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				JJ000001 /* PBXTargetDependency */,
+			);
+			name = SnakePuzzle3DTests;
+			productName = SnakePuzzle3DTests;
+			productReference = BB00000099 /* SnakePuzzle3DTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DD000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1530;
+				TargetAttributes = {
+					FF000001 = {
+						CreatedOnToolsVersion = 15.3;
+					};
+					FF000002 = {
+						CreatedOnToolsVersion = 15.3;
+						TestTargetID = FF000001;
+					};
+				};
+			};
+			buildConfigurationList = GG000000 /* Build configuration list for PBXProject "SnakePuzzle3D" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = EE000001;
+			productRefGroup = EE000013 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FF000001 /* SnakePuzzle3D */,
+				FF000002 /* SnakePuzzle3DTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		HH000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000100 /* levels_manifest.json in Resources */,
+				AA00000101 /* level_001.json in Resources */,
+				AA00000102 /* level_002.json in Resources */,
+				AA00000103 /* level_003.json in Resources */,
+				AA00000104 /* level_004.json in Resources */,
+				AA00000105 /* level_005.json in Resources */,
+				AA00000106 /* level_006.json in Resources */,
+				AA00000107 /* level_007.json in Resources */,
+				AA00000108 /* level_008.json in Resources */,
+				AA00000109 /* level_009.json in Resources */,
+				AA0000010A /* level_010.json in Resources */,
+				AA0000010B /* level_011.json in Resources */,
+				AA0000010C /* level_012.json in Resources */,
+				AA0000010D /* level_013.json in Resources */,
+				AA0000010E /* level_014.json in Resources */,
+				AA0000010F /* level_015.json in Resources */,
+				AA00000110 /* level_016.json in Resources */,
+				AA00000111 /* level_017.json in Resources */,
+				AA00000112 /* level_018.json in Resources */,
+				AA00000113 /* level_019.json in Resources */,
+				AA00000114 /* level_020.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		HH000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		HH000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000001 /* SnakePuzzleApp.swift in Sources */,
+				AA00000002 /* SoundManager.swift in Sources */,
+				AA00000003 /* ConfettiView.swift in Sources */,
+				AA00000004 /* LevelSelectModal.swift in Sources */,
+				AA00000005 /* TimeUpModal.swift in Sources */,
+				AA00000006 /* VictoryModal.swift in Sources */,
+				AA00000007 /* BoardEntities.swift in Sources */,
+				AA00000008 /* BoardState.swift in Sources */,
+				AA00000009 /* CampaignProgressManager.swift in Sources */,
+				AA0000000A /* GridDirection.swift in Sources */,
+				AA0000000B /* GridPosition.swift in Sources */,
+				AA0000000C /* LevelDefinition.swift in Sources */,
+				AA0000000D /* LevelLoader.swift in Sources */,
+				AA0000000E /* Snake.swift in Sources */,
+				AA0000000F /* MovementStrategy.swift in Sources */,
+				AA00000010 /* LevelSolver.swift in Sources */,
+				AA00000011 /* LevelValidator.swift in Sources */,
+				AA00000012 /* RealityKitRenderer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		HH000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00000200 /* SnakeDomainTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		JJ000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FF000001 /* SnakePuzzle3D */;
+			targetProxy = KK000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		LL000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		LL000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		LL000003 /* Debug App */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.antigravity.snakepuzzle3d;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		LL000004 /* Release App */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.antigravity.snakepuzzle3d;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		LL000005 /* Debug Tests */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_BUNDLE_IDENTIFIER = com.antigravity.snakepuzzle3d.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SnakePuzzle3D.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SnakePuzzle3D";
+			};
+			name = Debug;
+		};
+		LL000006 /* Release Tests */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_BUNDLE_IDENTIFIER = com.antigravity.snakepuzzle3d.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SnakePuzzle3D.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SnakePuzzle3D";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		GG000000 /* Build configuration list for PBXProject "SnakePuzzle3D" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				LL000001 /* Debug */,
+				LL000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		GG000001 /* Build configuration list for PBXNativeTarget "SnakePuzzle3D" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				LL000003 /* Debug App */,
+				LL000004 /* Release App */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		GG000002 /* Build configuration list for PBXNativeTarget "SnakePuzzle3DTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				LL000005 /* Debug Tests */,
+				LL000006 /* Release Tests */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = DD000001 /* Project object */;
+}

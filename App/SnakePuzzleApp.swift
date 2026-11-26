@@ -52,19 +52,18 @@ public struct GameBoardView: View {
             RealityViewContainer(renderer: renderer)
                 .ignoresSafeArea()
 
-            // 3. Transparent Gesture Interaction Layer
+            // 3. Transparent Gesture Interaction Layer (Unified Tap & Swipe)
             Color.clear
                 .contentShape(Rectangle())
                 .gesture(
-                    TapGesture()
-                        .onEnded {
-                            cycleNextSnake()
-                        }
-                )
-                .gesture(
-                    DragGesture(minimumDistance: 25)
+                    DragGesture(minimumDistance: 0)
                         .onEnded { value in
-                            handleSwipe(translation: value.translation)
+                            let dist = hypot(value.translation.width, value.translation.height)
+                            if dist < 14 {
+                                cycleNextSnake()
+                            } else if dist >= 25 {
+                                handleSwipe(translation: value.translation)
+                            }
                         }
                 )
                 .disabled(isVictory || showLevelSelect || isTimeUp)
